@@ -10,7 +10,7 @@ app.use(express.json());
 app.use(
   cors({
     origin: "http://localhost:5173", 
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT","PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
@@ -31,7 +31,7 @@ async function run() {
     await client.connect();
 
     // Create a database and collection
-    const ConnectDB=client.db("Layout")
+    const ConnectDB=client.db("FitQube")
     const usersCollection = ConnectDB.collection("users");
 
     // JWT
